@@ -1,0 +1,13 @@
+# Downloaded/generated data (large; not part of this repo)
+data/
+*.rds
+*.csv.gz
+
+# OS/editor junk
+.DS_Store
+.Rproj.user/
+.Rhistory
+*.Rproj
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
