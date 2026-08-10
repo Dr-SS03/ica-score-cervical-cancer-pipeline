@@ -1,21 +1,21 @@
 # ICA Score: Cervical Cancer Multi-Omics Pipeline
 
-Analysis code for computing and validating an **Integrated Cancer Axis (ICA) Score** in TCGA-CESC (cervical cancer) using RNA-seq, DNA methylation, somatic mutation, and clinical data.
+Analysis code for computing and validating an **Immunogenicity Control Axis (ICA) Score** in TCGA-CESC (cervical cancer) using RNA-seq, DNA methylation, somatic mutation, and clinical data.
 
 This repository contains **analysis code only** — no data, figures, or manuscript files are included.
 
 ## What the ICA Score is
 
-The ICA Score combines three biological axes into a single composite score per tumor sample:
+The ICA Score is a quantitative operationalization of the broader Immunogenicity Control Axis framework and combines three standardized biological dimensions into a single composite score per tumor sample:
 
 - **Epigenetic Axis** — HDAC/DNMT activity and MHC-I antigen-presentation silencing via DNA methylation
 - **DDR Pathway Axis** — homologous recombination (HR) vs. NHEJ vs. alt-EJ repair pathway bias, plus COSMIC mutational signatures
 - **Immune Axis** — CD8+ T cell, NK cell, and Treg infiltration, cytolytic activity, and IFN-γ response signatures
 
-Two hypotheses are tested downstream:
+Two Two prespecified ICA hypotheses are evaluated computationally:
 
-- **H2** — NHEJ/alt-EJ repair bias correlates with neoantigen diversity
-- **H5** — the composite ICA Score outperforms tumor mutational burden (TMB) and PD-L1 expression alone in predicting immunotherapy response / survival
+- **H2** — DDR pathway configuration is associated with mutational and neoantigen-related genomic features that may influence tumor immunogenicity
+- **H5** — the composite ICA Score provides incremental prognostic information beyond tumor mutational burden (TMB), PD-L1 expression, and individual ICA axes in TCGA-CESC. Prediction of immunotherapy response requires validation in an independently treatment-annotated cohort
 
 ## Data source
 
@@ -56,3 +56,6 @@ Each script lists its exact package requirements in a header comment and install
 - Methylation 450K processing requires ~8–32 GB RAM; a Google Colab high-RAM runtime is recommended for steps 1–2 if running locally is not feasible.
 - CIBERSORT proper requires a Stanford license; step 4 defaults to license-free alternatives (`xCell`, `EPIC`, `TIMER`) via `immunedeconv`.
 - CMap/LINCS querying (step 8) supports either a local `GSE92742` download via `cmapR` or the `clue.io` API (requires a free account).
+
+## Reproducibility
+The repository contains the complete analysis code required to acquire public source data and execute the ICA workflow. Raw TCGA/GDC and GEO datasets are not redistributed; the scripts retrieve them from the original repositories and generate intermediate and derived outputs locally.
